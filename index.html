@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>SPIDER — Web Like a Spider (Single File)</title>
+<meta name="description" content="SPIDER — Cyber-Fun dark purple, founder Dave Rocky Francis. Playful, secure, animated one-page site." />
+<style>
+/* ========================
+   Cyber-Fun Single Page CSS
+   Dark purple + neon glow theme
+   ======================== */
+:root{
+  --bg:#050507;
+  --panel:linear-gradient(180deg,#0b0820,#0b0712);
+  --purple:#5a0baf;
+  --glow:#b57dff;
+  --muted:rgba(255,255,255,0.7);
+  --glass:rgba(181,125,255,0.06);
+  --maxw:1100px;
+  --radius:14px;
+  --ease:cubic-bezier(.2,.9,.3,1);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:#fff;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.container{max-width:var(--maxw);margin:0 auto;padding:20px}
+
+/* header */
+.header{position:sticky;top:12px;z-index:200;padding:8px 0;background:linear-gradient(180deg,rgba(0,0,0,0.06),transparent)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .mark{font-size:22px}
+.brand .name{font-weight:900;letter-spacing:1px}
+.nav{display:flex;gap:12px;align-items:center}
+.nav a{color:var(--muted);padding:8px 10px;border-radius:8px;text-decoration:none;font-weight:700}
+.nav a:hover{background:rgba(255,255,255,0.02)}
+.cta{background:linear-gradient(90deg,var(--purple),var(--glow));padding:8px 12px;border-radius:10px;color:#0b0712;font-weight:800;text-decoration:none}
+.menu-btn{display:none;background:transparent;border:0;color:var(--muted);font-size:20px;padding:6px 10px}
+
+/* hero */
+.hero{position:relative;min-height:78vh;display:flex;align-items:center;overflow:hidden;padding:40px 0}
+.hero-canvas{position:absolute;inset:0;z-index:0;opacity:0.75}
+.hero-inner{position:relative;z-index:6;display:flex;align-items:center;gap:28px;width:100%;padding:24px}
+.hero-left{flex:1;max-width:720px}
+.eyebrow{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(181,125,255,0.06);color:var(--glow);font-weight:800}
+.hero-title{font-size:40px;margin:14px 0 8px;line-height:1.02}
+.hero-sub{color:var(--muted);margin:0 0 18px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--glow);font-weight:800;text-decoration:none}
+.btn.primary{background:linear-gradient(90deg,var(--purple),var(--glow));color:#0b0712}
+.badges{display:flex;gap:8px;margin-top:16px}
+.badge{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.02);font-weight:700;color:var(--muted);}
+
+/* hero right profile */
+.hero-right{width:320px;min-width:240px}
+.profile-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:18px;border-radius:16px;border:1px solid rgba(255,255,255,0.03);text-align:center;backdrop-filter:blur(6px)}
+.avatar{width:140px;height:140px;border-radius:18px;margin:0 auto 12px;border:3px solid rgba(181,125,255,0.06);overflow:hidden}
+.name{font-weight:900}
+.role{color:var(--muted);font-size:13px}
+.profile-ctas{display:flex;gap:8px;justify-content:center;margin-top:12px}
+
+/* sections */
+.section{padding:48px 0}
+.section h2{font-size:24px;margin:0 0 8px}
+.muted{color:var(--muted)}
+.services-grid,.project-grid{display:grid;gap:18px}
+.services-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.project-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);transition:transform .32s var(--ease),box-shadow .32s var(--ease)}
+.card:hover{transform:translateY(-10px);box-shadow:0 36px 90px rgba(90,11,175,0.06)}
+.stat-row{display:flex;gap:12px;margin-top:18px}
+.stat{background:rgba(255,255,255,0.02);padding:10px 12px;border-radius:12px;font-weight:800}
+
+/* project card small highlight */
+.project-card .meta{color:var(--muted);font-size:13px;margin-top:8px}
+
+/* contact */
+.contact-wrap{display:grid;grid-template-columns:1fr 320px;gap:18px}
+.input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#fff;margin-bottom:10px}
+
+/* footer */
+.footer{text-align:center;padding:28px 0;color:var(--muted)}
+
+/* spider mascot (absolute) */
+.mascot{position:fixed;left:24px;top:120px;width:76px;height:76px;z-index:120;pointer-events:auto;transform-origin:center center}
+.mascot svg{width:100%;height:100%}
+.mascot.small{width:46px;height:46px}
+
+/* modal */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);z-index:500;padding:18px}
+.modal .box{width:100%;max-width:860px;background:linear-gradient(180deg,#0b0814,#0b0810);border-radius:12px;padding:18px;border:1px solid rgba(255,255,255,0.04)}
+
+/* reveal animation */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.show{opacity:1;transform:none}
+
+/* responsive */
+@media(max-width:980px){
+  .hero-inner{flex-direction:column-reverse;gap:18px;padding:12px}
+  .hero-right{width:100%}
+  .nav{display:none}
+  .menu-btn{display:block}
+  .contact-wrap{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .hero-title{font-size:28px}
+  .avatar{width:110px;height:110px}
+}
+
+/* accessibility focus */
+:focus{outline:2px dashed var(--glow);outline-offset:3px}
+</style>
+</head>
+<body>
+
+<!-- silk + mascot -->
+<div class="silk" aria-hidden="true"></div>
+<div id="mascot" class="mascot" title="Spindle mascot (click)"> 
+  <!-- small cute spider SVG -->
+  <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g>
+      <ellipse cx="60" cy="72" rx="28" ry="32" fill="#1a0b2a"/>
+      <ellipse cx="60" cy="48" rx="20" ry="18" fill="#1a0b2a"/>
+      <circle cx="52" cy="46" r="5" fill="#fff"/>
+      <circle cx="68" cy="46" r="5" fill="#fff"/>
+      <circle cx="52" cy="46" r="2" fill="#000"/>
+      <circle cx="68" cy="46" r="2" fill="#000"/>
+    </g>
+  </svg>
+</div>
+
+<header class="header">
+  <div class="container header-inner">
+    <a href="#home" class="brand" aria-label="SPIDER home"><span class="mark">🕸</span><span class="name">SPIDER</span></a>
+
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <a class="cta" href="https://wa.me/918590588626" target="_blank" rel="noopener">WhatsApp</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section id="home" class="hero" aria-label="Home">
+    <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+
+    <div class="container hero-inner">
+      <div class="hero-left">
+        <div class="eyebrow">Founder — Dave Rocky Francis</div>
+        <h1 class="hero-title">Web Like a Spider — Cyber-Fun</h1>
+        <p class="hero-sub">Interactive, secure websites with neon purple glow, a playful mascot and delightful micro-interactions. We focus on performance, security and brand personality.</p>
+
+        <div class="actions">
+          <a class="btn primary" href="#projects">See Projects</a>
+          <a class="btn" href="#contact">Get a Quote</a>
+        </div>
+
+        <div class="badges" aria-hidden="true">
+          <div class="badge">⚡ Performance</div>
+          <div class="badge">🔒 Secure</div>
+          <div class="badge">✨ Brand</div>
+        </div>
+
+        <div class="stat-row reveal" style="margin-top:18px">
+          <div class="stat">3+ Years</div>
+          <div class="stat">50+ Sites</div>
+          <div class="stat">100+ Leads</div>
+        </div>
+      </div>
+
+      <aside class="hero-right">
+        <div class="profile-card reveal">
+          <div class="avatar" aria-hidden="true">
+            <img src="profile.jpg" alt="Dave Rocky Francis" style="width:100%;height:100%;object-fit:cover" onerror="this.src='https://via.placeholder.com/320/5a0baf/fff?text=DRF'">
+          </div>
+          <div class="name">Dave Rocky Francis</div>
+          <div class="role">Ethical Hacker · Web Developer · Founder</div>
+          <div class="profile-ctas">
+            <a class="btn" href="#about">About</a>
+            <a class="btn" href="#contact">Contact</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section" aria-label="Services">
+    <div class="container">
+      <h2>Services</h2>
+      <p class="muted">Design systems, secure builds, WhatsApp funnels and conversion-focused development.</p>
+      <div class="services-grid" style="margin-top:12px">
+        <div class="card reveal"><h4>Design System</h4><p class="muted">Identity, UI kit and motion language.</p></div>
+        <div class="card reveal"><h4>Website Build</h4><p class="muted">Static/Headless sites with SEO best practices.</p></div>
+        <div class="card reveal"><h4>Growth Setup</h4><p class="muted">WhatsApp funnels, analytics and CRO.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section" aria-label="Projects">
+    <div class="container">
+      <h2>Projects — Showroom</h2>
+      <p class="muted">Interactive samples chosen to highlight brand, speed and conversions.</p>
+      <iframe src="https://mxd1x.github.io/business-card-47/" 
+        width="100%" 
+        height="600" 
+        style="border:0;">
+</iframe>
+
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section" aria-label="About">
+    <div class="container">
+      <h2>About — Dave Rocky Francis</h2>
+      <p class="muted">Dave Rocky Francis — Ethical Hacker, Web Developer, and Founder of SPIDER. One of the emerging web-development brands in Asia. Dave focuses on secure code, fast experiences, and brand-forward design that converts.</p>
+
+      <div class="project-grid" style="margin-top:16px">
+        <div class="card reveal"><h3>Background</h3><p class="muted">Security + web engineering — building systems for startups and SMEs.</p></div>
+        <div class="card reveal"><h3>Approach</h3><p class="muted">Design systems + performance-first engineering + growth setups.</p></div>
+        <div class="card reveal"><h3>Philosophy</h3><p class="muted">Build fast, secure and memorable experiences with personality.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section" aria-label="Contact">
+    <div class="container">
+      <h2>Contact</h2>
+      <div class="contact-wrap" style="margin-top:12px">
+        <form id="contactForm" class="card" action="daveeathicalcod@gmail.com" method="POST">
+          <input type="hidden" name="_captcha" value="false">
+          <input class="input" name="name" placeholder="Your name" required>
+          <input class="input" name="email" type="email" placeholder="Your email" required>
+          <textarea class="input" name="message" placeholder="Brief project outline" rows="5" required></textarea>
+          <div style="display:flex;gap:12px;align-items:center">
+            <button class="btn primary" type="submit">Send Message</button>
+            <a class="btn" href="https://wa.me/918590588626" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+          <div id="formNote" class="muted" style="margin-top:10px"></div>
+        </form>
+
+        <aside class="card side-card">
+          <strong>Phone</strong>
+          <div class="muted">+91 85905 88626</div>
+          <div style="margin-top:12px"><strong>Location</strong><div class="muted">India</div></div>
+          <div style="margin-top:12px"><a class="btn" href="https://wa.me/918590588626" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">© 2025 SPIDER — <a href="https://spiderind.com" rel="noopener" target="_blank">spiderind.com</a></footer>
+
+<!-- Project Modal -->
+<div id="modal" class="modal" aria-hidden="true">
+  <div class="box">
+    <button id="modalClose" class="btn" style="float:right">Close</button>
+    <h3 id="modalTitle"></h3>
+    <p id="modalBody" class="muted"></p>
+  </div>
+</div>
+
+<script>
+/* =========================
+   Cyber-Fun Single File JS
+   - particles canvas
+   - reveal on scroll
+   - projects injection + modal
+   - mascot roaming & click
+   - small mobile menu
+   ========================= */
+
+(function(){
+  // Utilities
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+
+  /* --------------------
+     Mobile menu toggle
+     -------------------- */
+  const menuBtn = document.getElementById('menuBtn');
+  const nav = document.querySelector('.nav');
+  if(menuBtn){
+    menuBtn.addEventListener('click', () => {
+      if(getComputedStyle(nav).display === 'none' || nav.style.display === ''){
+        nav.style.display = 'flex';
+        nav.style.flexDirection = 'column';
+        nav.style.gap = '10px';
+        nav.style.background = 'rgba(0,0,0,0.25)';
+        nav.style.padding = '10px';
+        nav.style.borderRadius = '10px';
+      } else {
+        nav.style.display = '';
+        nav.style.flexDirection = '';
+        nav.style.padding = '';
+        nav.style.background = '';
+      }
+    });
+  }
+
+  /* --------------------
+     Reveal on scroll
+     -------------------- */
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('show'); });
+  }, {threshold: 0.12});
+  $$('.reveal, .card').forEach(el => io.observe(el));
+
+  /* --------------------
+     Projects (sample) + modal
+     -------------------- */
+  const sampleProjects = [
+    {title:'Alpha Portfolio', desc:'Minimal portfolio with delightful micro-interactions and fast load times.'},
+    {title:'Beta Shop', desc:'E-commerce demo with WhatsApp-powered checkout and fast catalog.'},
+    {title:'Gamma Business', desc:'Corporate site with lead capture, micro-animations and analytics.'},
+    {title:'Delta App', desc:'SaaS landing with onboarding flow and performance tuning.'},
+    {title:'Epsilon Studio', desc:'Creative portfolio with parallax and mascot-led storytelling.'},
+    {title:'Zeta NGO', desc:'Non-profit landing & donation funnel, accessible and fast.'}
+  ];
+  function renderProjects(gridId, list){
+    const wrap = document.getElementById(gridId);
+    if(!wrap) return;
+    wrap.innerHTML = list.map((p, i) => `
+      <article class="card project-card reveal" tabindex="0" data-i="${i}">
+        <h4>${p.title}</h4>
+        <div class="meta">${p.desc}</div>
+        <div style="margin-top:12px">
+          <button class="btn" data-action="live" data-i="${i}">Live</button>
+          <button class="btn" data-action="details" data-i="${i}">Details</button>
+        </div>
+      </article>
+    `).join('');
+    // wire up
+    wrap.querySelectorAll('button[data-action]').forEach(btn => {
+      btn.addEventListener('click', (ev) => {
+        const action = btn.getAttribute('data-action');
+        const idx = Number(btn.getAttribute('data-i'));
+        if(action === 'details') openModal(sampleProjects[idx]);
+        else if(action === 'live') {
+          alert('Live demo link placeholder — wire your demo URL here.');
+        }
+      });
+    });
+  }
+  renderProjects('projectsGrid', sampleProjects);
+
+  // modal
+  const modal = $('#modal');
+  const modalTitle = $('#modalTitle');
+  const modalBody = $('#modalBody');
+  const modalClose = $('#modalClose');
+  function openModal(project){
+    modalTitle.textContent = project.title;
+    modalBody.textContent = project.desc + ' — This is a demo project created as a sample by SPIDER.';
+    modal.style.display = 'flex';
+    modal.setAttribute('aria-hidden','false');
+  }
+  function closeModal(){
+    modal.style.display = 'none';
+    modal.setAttribute('aria-hidden','true');
+  }
+  if(modalClose) modalClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => { if(e.target === modal) closeModal(); });
+
+  /* --------------------
+     Hero canvas particles (lightweight)
+     -------------------- */
+  (function(){
+    const canvas = document.getElementById('heroCanvas');
+    if(!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let w = canvas.width = window.innerWidth;
+    let h = canvas.height = Math.max(window.innerHeight * 0.78, 380);
+    const pts = [];
+    const count = Math.max(40, Math.floor((w*h)/90000));
+    for(let i=0;i<count;i++){
+      pts.push({x:Math.random()*w, y:Math.random()*h, dx:(Math.random()-0.5)*0.35, dy:(Math.random()-0.5)*0.35});
+    }
+    function resize(){
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = Math.max(window.innerHeight * 0.78, 380);
+    }
+    window.addEventListener('resize', resize, {passive:true});
+    function draw(){
+      ctx.clearRect(0,0,w,h);
+      for(const p of pts){
+        p.x += p.dx; p.y += p.dy;
+        if(p.x < 0 || p.x > w) p.dx *= -1;
+        if(p.y < 0 || p.y > h) p.dy *= -1;
+        ctx.beginPath(); ctx.arc(p.x,p.y,1.2,0,Math.PI*2); ctx.fillStyle = 'rgba(181,125,255,0.95)'; ctx.fill();
+      }
+      // links
+      for(let i=0;i<pts.length;i++){
+        for(let j=i+1;j<pts.length;j++){
+          const dx = pts[i].x - pts[j].x;
+          const dy = pts[i].y - pts[j].y;
+          const d = Math.sqrt(dx*dx + dy*dy);
+          if(d < 120){
+            ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y);
+            ctx.strokeStyle = 'rgba(181,125,255,' + ((1 - d/120) * 0.12) + ')';
+            ctx.lineWidth = 0.6;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(draw);
+    }
+    draw();
+  })();
+
+  /* --------------------
+     Mascot roaming + click
+     -------------------- */
+  (function(){
+    const mascot = document.getElementById('mascot');
+    if(!mascot) return;
+    // state
+    let x = 24, y = 120, tx = x, ty = y;
+    function pickTarget(){
+      const pad = 60;
+      tx = Math.random()*(window.innerWidth - pad*2) + pad;
+      ty = Math.random()*(window.innerHeight*0.6 - pad) + window.innerHeight*0.12;
+    }
+    pickTarget();
+    setInterval(pickTarget, 3600);
+    function step(){
+      x += (tx - x) * 0.03;
+      y += (ty - y) * 0.03;
+      mascot.style.left = (x - (mascot.offsetWidth / 2)) + 'px';
+      mascot.style.top = (y - (mascot.offsetHeight / 2)) + 'px';
+      requestAnimationFrame(step);
+    }
+    step();
+    // click: jump + navigate to random section
+    mascot.addEventListener('click', ()=> {
+      mascot.animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:420,easing:'ease-out'});
+      const targets = ['#projects','#about','#contact'];
+      const t = targets[Math.floor(Math.random()*targets.length)];
+      const el = document.querySelector(t);
+      if(el) el.scrollIntoView({behavior:'smooth',block:'center'});
+    });
+    // mouse avoidance small
+    window.addEventListener('mousemove', (e)=>{
+      const dx = e.clientX - x, dy = e.clientY - y;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      if(dist < 120){
+        tx = x - dx * 0.6;
+        ty = y - dy * 0.6;
+      }
+    }, {passive:true});
+  })();
+
+  /* --------------------
+     Contact form visual feedback
+     -------------------- */
+  (function(){
+    const form = document.getElementById('contactForm');
+    const note = document.getElementById('formNote');
+    if(!form) return;
+    form.addEventListener('submit', function(){
+      if(note) note.textContent = 'Sending…';
+      setTimeout(()=> { if(note) note.textContent = 'If the form did not send, try WhatsApp.'; }, 1500);
+    });
+  })();
+
+  /* --------------------
+     Accessibility: show focus ring when keyboard used
+     -------------------- */
+  (function(){
+    function handleFirstTab(e){
+      if(e.key === 'Tab'){
+        document.documentElement.classList.add('show-focus');
+        window.removeEventListener('keydown', handleFirstTab);
+      }
+    }
+    window.addEventListener('keydown', handleFirstTab);
+  })();
+
+  /* --------------------
+     Smooth scroll for in-page links
+     -------------------- */
+  (function(){
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const href = a.getAttribute('href');
+        if(href.length > 1){
+          const el = document.querySelector(href);
+          if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); }
+        }
+      });
+    });
+  })();
+
+  // allow closing modal with escape
+  window.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') { const m = document.getElementById('modal'); if(m) m.style.display = 'none'; } });
+
+})();
+</script>
+</body>
+</html>
